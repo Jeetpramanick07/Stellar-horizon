@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Telemetry - Interstellar Command</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#2e3447",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "secondary-fixed-dim": "#ffb3ad",
+                        "tertiary-fixed": "#ffdcc6",
+                        "on-tertiary": "#502400",
+                        "secondary": "#ffb3ad",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-container": "#ffaea8",
+                        "background": "#0c1324",
+                        "on-secondary-fixed": "#410004",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "primary": "#adc6ff",
+                        "surface-dim": "#0c1324",
+                        "on-primary-container": "#00285d",
+                        "outline": "#8c909f",
+                        "inverse-primary": "#005ac2",
+                        "tertiary": "#ffb786",
+                        "on-primary-fixed": "#001a42",
+                        "secondary-container": "#a40217",
+                        "surface-tint": "#adc6ff",
+                        "on-primary-fixed-variant": "#004395",
+                        "error": "#ffb4ab",
+                        "on-primary": "#002e6a",
+                        "success-green": "#00FF00",
+                        "surface-container": "#191f31",
+                        "surface-container-low": "#151b2d",
+                        "on-surface": "#dce1fb",
+                        "void": "#000000",
+                        "on-secondary": "#68000a",
+                        "primary-container": "#4d8eff",
+                        "on-secondary-fixed-variant": "#930013",
+                        "tertiary-container": "#df7412",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "primary-fixed": "#d8e2ff",
+                        "on-tertiary-container": "#461f00",
+                        "inverse-on-surface": "#2a3043",
+                        "inverse-surface": "#dce1fb",
+                        "on-surface-variant": "#c2c6d6",
+                        "on-background": "#dce1fb",
+                        "surface": "#0c1324",
+                        "starlight": "#f8fafc",
+                        "surface-container-highest": "#2e3447",
+                        "surface-container-high": "#23293c",
+                        "on-tertiary-fixed": "#311400",
+                        "surface-bright": "#33394c",
+                        "warning-gold": "#FFD700",
+                        "outline-variant": "#424754",
+                        "secondary-fixed": "#ffdad7",
+                        "surface-container-lowest": "#070d1f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar-width": "320px",
+                        "gutter": "1.5rem",
+                        "panel-padding": "1.25rem",
+                        "grid-margin": "2rem"
+                    },
+                    "fontFamily": {
+                        "data-point": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-hero": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "data-point": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-hero": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>body {
+    background-color: theme("colors.background");
+    color: theme("colors.on-background");
+    background-image: radial-gradient(circle at 50% 50%, rgba(12, 19, 36, 0.8) 0%, rgba(0, 0, 0, 1) 100%), url(https://lh3.googleusercontent.com/aida-public/AB6AXuCXJ9bqdtjsnl78DUOt9cUP_ej5o_E9wJVjwNt9SgFkzx0AihOT723vrzQo7svPwzKD_zRyf7U9zMCxBPapgeUYVW9wldvcBDRjOupEU3bBnFvO1ZaJkp8hpPIH4omQxvjEGZygJcajuMbRMUlBgRfcLlw-WYHqRfv4uHlnD9ga5nLb4y6mGY4C0vomcCBJZlTzAdfgK-WaYRDSC-eU4rxpqL_WjESwT7v2g_9sGML9SfaAz9RM-jH9t64XVlMdGh9B_Qbjbp81WSE);
+    background-size: cover;
+    background-attachment: fixed
+    }
+/* Glassmorphism utility classes */
+.glass-panel {
+    background-color: theme("colors.surface-container-lowest");
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid theme("colors.outline-variant");
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5)
+    }
+.inner-glow {
+    box-shadow: inset 0 0 0 1px rgba(173, 198, 255, 0.1)
+    }
+/* Additive blending for data lines */
+.additive-blend {
+    mix-blend-mode: screen
+    }
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px
+    }
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2)
+    }
+::-webkit-scrollbar-thumb {
+    background: theme("colors.outline-variant");
+    border-radius: 3px
+    }
+.data-stream {
+    animation: moveStream 20s linear infinite
+    }
+@keyframes moveStream {
+    0% {
+        transform: translateX(0);
+        } 100% {
+        transform: translateX(-50%);
+        }
+    }</style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md overflow-x-hidden text-body-md">
+<!-- TopNavBar -->
+<nav class="hidden md:flex flex justify-between items-center px-grid-margin py-4 w-full z-50 bg-surface/40 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_0_20px_rgba(173,198,255,0.15)] fixed top-0 w-full">
+<div class="flex items-center gap-8">
+<span class="font-display-hero text-headline-lg tracking-tighter text-primary animate-pulse">ASTRO_CORE</span>
+<div class="flex gap-6 font-label-caps text-label-caps">
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 transition-all duration-300 px-2 py-1 rounded scale-95 active:scale-90 transition-transform" href="#">Mission Control</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 transition-all duration-300 px-2 py-1 rounded scale-95 active:scale-90 transition-transform" href="#">NASA Eyes</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 transition-all duration-300 px-2 py-1 rounded scale-95 active:scale-90 transition-transform" href="#">Star Maps</a>
+<a class="text-primary border-b-2 border-primary pb-1 hover:bg-primary/10 transition-all duration-300 px-2 py-1 rounded scale-95 active:scale-90 transition-transform" href="#">Telemetry</a>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="text-primary hover:bg-primary/10 transition-all duration-300 p-2 rounded scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+<button class="text-primary hover:bg-primary/10 transition-all duration-300 p-2 rounded scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar (Mobile Bottom Nav equivalent omitted for pure desktop dashboard feel per instructions, but keeping structure for layout) -->
+<div class="flex-1 flex pt-[80px]"> <!-- Compensate for fixed top nav -->
+<!-- Main Canvas -->
+<main class="flex-1 p-grid-margin overflow-y-auto">
+<header class="mb-8">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">SYSTEM_TELEMETRY</h1>
+<p class="font-data-point text-data-point text-primary font-mono additive-blend">[ LIVE FEED ACTIVE : UTC 14:22:09 ]</p>
+</header>
+<!-- Dashboard Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Real-time Charts Module -->
+<section class="glass-panel inner-glow rounded-xl p-panel-padding col-span-1 md:col-span-8 flex flex-col gap-6">
+<div class="flex justify-between items-center border-b border-outline-variant/20 pb-4">
+<h2 class="font-label-caps text-label-caps text-tertiary">CRITICAL STREAMS</h2>
+<span class="material-symbols-outlined text-tertiary text-sm">monitoring</span>
+</div>
+<!-- Signal Strength -->
+<div class="space-y-2">
+<div class="flex justify-between font-data-point text-data-point text-outline">
+<span>SIG_STR</span>
+<span class="text-primary">98.4 dBm</span>
+</div>
+<div class="h-16 w-full bg-surface-container/50 rounded overflow-hidden relative">
+<!-- Simulated scrolling chart -->
+<svg class="absolute h-full w-[200%] data-stream" preserveaspectratio="none" viewbox="0 0 1000 100">
+<path class="additive-blend" d="M0 50 Q 50 10 100 50 T 200 50 T 300 40 T 400 60 T 500 50 T 600 30 T 700 70 T 800 50 T 900 20 T 1000 50" fill="none" stroke="theme('colors.primary')" stroke-width="2"></path>
+<path class="additive-blend" d="M500 50 Q 550 10 600 50 T 700 50 T 800 40 T 900 60 T 1000 50 T 1100 30 T 1200 70 T 1300 50 T 1400 20 T 1500 50" fill="none" stroke="theme('colors.primary')" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Power Levels -->
+<div class="space-y-2">
+<div class="flex justify-between font-data-point text-data-point text-outline">
+<span>PWR_LVL</span>
+<span class="text-warning-gold">82.1%</span>
+</div>
+<div class="h-16 w-full bg-surface-container/50 rounded overflow-hidden relative">
+<svg class="absolute h-full w-[200%] data-stream" preserveaspectratio="none" style="animation-duration: 25s;" viewbox="0 0 1000 100">
+<path class="additive-blend" d="M0 80 L 100 75 L 200 82 L 300 70 L 400 85 L 500 80 L 600 75 L 700 82 L 800 70 L 900 85 L 1000 80" fill="none" stroke="theme('colors.warning-gold')" stroke-width="2"></path>
+<path class="additive-blend" d="M500 80 L 600 75 L 700 82 L 800 70 L 900 85 L 1000 80 L 1100 75 L 1200 82 L 1300 70 L 1400 85 L 1500 80" fill="none" stroke="theme('colors.warning-gold')" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</section>
+<!-- System Diagnostics Panel -->
+<aside class="glass-panel inner-glow rounded-xl p-panel-padding col-span-1 md:col-span-4 flex flex-col">
+<div class="flex justify-between items-center border-b border-outline-variant/20 pb-4 mb-4">
+<h2 class="font-label-caps text-label-caps text-secondary">SYS_DIAGNOSTICS</h2>
+<span class="material-symbols-outlined text-secondary text-sm">memory</span>
+</div>
+<div class="space-y-4 font-data-point text-data-point flex-1">
+<div class="flex justify-between items-center p-2 bg-surface-container/30 rounded border border-outline-variant/10">
+<span class="text-outline">Main Thrusters</span>
+<div class="flex items-center gap-2">
+<span class="text-success-green">NOMINAL</span>
+<div class="w-2 h-2 rounded-full bg-success-green shadow-[0_0_8px_#00FF00]"></div>
+</div>
+</div>
+<div class="flex justify-between items-center p-2 bg-surface-container/30 rounded border border-outline-variant/10">
+<span class="text-outline">Life Support</span>
+<div class="flex items-center gap-2">
+<span class="text-success-green">NOMINAL</span>
+<div class="w-2 h-2 rounded-full bg-success-green shadow-[0_0_8px_#00FF00]"></div>
+</div>
+</div>
+<div class="flex justify-between items-center p-2 bg-surface-container/30 rounded border border-outline-variant/10">
+<span class="text-outline">Comm Array</span>
+<div class="flex items-center gap-2">
+<span class="text-warning-gold">DEGRADED</span>
+<div class="w-2 h-2 rounded-full bg-warning-gold shadow-[0_0_8px_#FFD700] animate-pulse"></div>
+</div>
+</div>
+<div class="flex justify-between items-center p-2 bg-surface-container/30 rounded border border-outline-variant/10">
+<span class="text-outline">Coolant Sys</span>
+<div class="flex items-center gap-2">
+<span class="text-error">CRITICAL</span>
+<div class="w-2 h-2 rounded-full bg-error shadow-[0_0_8px_#ffb4ab] animate-pulse"></div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Spacecraft Status Table -->
+<section class="glass-panel inner-glow rounded-xl p-panel-padding col-span-1 md:col-span-12 overflow-x-auto">
+<div class="flex justify-between items-center border-b border-outline-variant/20 pb-4 mb-4">
+<h2 class="font-label-caps text-label-caps text-primary">ACTIVE PROBES</h2>
+<span class="material-symbols-outlined text-primary text-sm">rocket_launch</span>
+</div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="font-label-caps text-label-caps text-outline border-b border-outline-variant/20">
+<th class="py-3 px-2 font-normal">IDENTIFIER</th>
+<th class="py-3 px-2 font-normal">STATUS</th>
+<th class="py-3 px-2 font-normal text-right">VELOCITY (km/s)</th>
+<th class="py-3 px-2 font-normal text-right">DISTANCE (AU)</th>
+</tr>
+</thead>
+<tbody class="font-data-point text-data-point">
+<tr class="border-b border-outline-variant/10 hover:bg-primary/5 transition-colors group cursor-crosshair">
+<td class="py-3 px-2 text-on-surface group-hover:text-primary transition-colors">VOYAGER_1</td>
+<td class="py-3 px-2 text-success-green">ACTIVE_PING</td>
+<td class="py-3 px-2 text-right text-primary font-mono">17.02</td>
+<td class="py-3 px-2 text-right text-on-surface-variant font-mono">162.5</td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-primary/5 transition-colors group cursor-crosshair">
+<td class="py-3 px-2 text-on-surface group-hover:text-primary transition-colors">NEW_HORIZONS</td>
+<td class="py-3 px-2 text-success-green">ACTIVE_PING</td>
+<td class="py-3 px-2 text-right text-primary font-mono">13.78</td>
+<td class="py-3 px-2 text-right text-on-surface-variant font-mono">57.2</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group cursor-crosshair">
+<td class="py-3 px-2 text-on-surface group-hover:text-primary transition-colors">PIONEER_10</td>
+<td class="py-3 px-2 text-error">NO_SIGNAL</td>
+<td class="py-3 px-2 text-right text-outline font-mono">11.93</td>
+<td class="py-3 px-2 text-right text-outline font-mono">134.8</td>
+</tr>
+</tbody>
+</table>
+</section>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="relative w-full border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center px-grid-margin py-gutter mt-auto bg-void">
+<span class="font-label-caps text-label-caps text-on-surface-variant">© 2024 INTERSTELLAR COMMAND. ALL DATA ENCRYPTED.</span>
+<div class="flex gap-4 font-label-caps text-label-caps mt-4 md:mt-0">
+<a class="text-outline hover:text-on-surface hover:text-tertiary transition-colors opacity-80 hover:opacity-100" href="#">Legal Disclaimer</a>
+<a class="text-outline hover:text-on-surface hover:text-tertiary transition-colors opacity-80 hover:opacity-100" href="#">Mission Protocol</a>
+<a class="text-outline hover:text-on-surface hover:text-tertiary transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-outline hover:text-on-surface hover:text-tertiary transition-colors opacity-80 hover:opacity-100" href="#">Contact Command</a>
+</div>
+</footer>
+</body></html>
